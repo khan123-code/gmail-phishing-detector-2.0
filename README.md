@@ -1,8 +1,15 @@
-# Gmail Phishing Detector 2.0
+﻿# Gmail Phishing Detector 2.0
 
 An AI-powered Chrome extension that analyzes Gmail emails to help identify potential phishing threats before users interact with them.
 
 The project combines a multi-layer detection engine, a local FastAPI backend, and Gemini-powered email summarization to provide contextual risk insights directly inside Gmail.
+
+## Project Demo
+
+[![Gmail Phishing Detector 2.0 - Launch Preview](assets/videos/launch-preview.gif)](assets/videos/launch-video.mp4)
+
+[Watch the full 40-second launch video](assets/videos/launch-video.mp4)
+
 
 ## Features
 
@@ -153,3 +160,5 @@ gmail-phishing-detector-2.0/
 ## Disclaimer
 
 This project is intended to assist users in identifying potentially suspicious emails. It should not be treated as a substitute for independent security checks or professional cybersecurity tools.
+
+
