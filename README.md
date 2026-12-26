@@ -6,9 +6,8 @@ The project combines a multi-layer detection engine, a local FastAPI backend, an
 
 ## Project Demo
 
-[![Gmail Phishing Detector 2.0 - Launch Preview](assets/videos/launch-preview.gif)](assets/videos/launch-video.mp4)
+![Gmail Phishing Detector 2.0 - Launch Preview](assets/videos/launch-preview.gif)
 
-[Watch the full 40-second launch video](assets/videos/launch-video.mp4)
 
 
 ## Features
@@ -160,5 +159,6 @@ gmail-phishing-detector-2.0/
 ## Disclaimer
 
 This project is intended to assist users in identifying potentially suspicious emails. It should not be treated as a substitute for independent security checks or professional cybersecurity tools.
+
 
 
