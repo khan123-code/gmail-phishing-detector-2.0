@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+import time
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -14,7 +15,7 @@ logger = logging.getLogger(__name__)
 # Load API key from backend/.env
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-MODEL_NAME = "gemini-3.6-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 DEFAULT_SUMMARY = {
     "what_this_email_is_about": "Could not summarize this email",
@@ -274,6 +275,7 @@ EMAIL DATA (UNTRUSTED):
     try:
         client = genai.Client(api_key=api_key)
 
+        start_time = time.perf_counter()
         response = client.models.generate_content(
             model=MODEL_NAME,
             contents=prompt,
@@ -284,12 +286,22 @@ EMAIL DATA (UNTRUSTED):
             )
         )
 
+        print(f'Gemini API response time: {time.perf_counter() - start_time:.2f} seconds')
+        candidate = response.candidates[0] if response.candidates else None
+        usage = response.usage_metadata
+        print(f"Gemini finish reason: {candidate.finish_reason if candidate else 'No candidate'}")
+        print(f"Gemini token usage: prompt={usage.prompt_token_count}, output={usage.candidates_token_count}, total={usage.total_token_count}")
         response_text = response.text
 
         if not response_text:
             raise ValueError("Gemini returned an empty response")
         
         result = json.loads(response_text.strip())
+
+        action = result.get("action_required") if isinstance(result, dict) else None
+        if isinstance(action, dict) and action.get("needed") is False:
+            action["what_to_do"] = "None"
+
         result = validate_summary(result)
 
         email_text = f"{subject}\n{sender}\n{body}"
@@ -314,7 +326,7 @@ EMAIL DATA (UNTRUSTED):
     except Exception as error:
         logger.error(
             "Gemini summarization failed: %s",
-            type(error).__name__
+            f"{type(error).__name__}: {str(error)[:1000]}"
         )
         error_message = "Gemini could not summarize this email. Please try again."
 
@@ -323,3 +335,4 @@ EMAIL DATA (UNTRUSTED):
         "error": error_message,
         "summary": DEFAULT_SUMMARY
     }
+
